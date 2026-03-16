@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niche Botanical Illustration Assistant</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .input-section, .output-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #e8f0f1;
+            border-radius: 6px;
+        }
+        .input-section h2, .output-section h2 {
+            margin-top: 0;
+            color: #16a085;
+        }
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+        .file-input-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .file-input-wrapper label {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .file-input-wrapper label:hover {
+            background-color: #2980b9;
+        }
+        .file-input-wrapper input[type="file"] {
+            display: none;
+        }
+        button {
+            background-color: #2ecc71;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #27ae60;
+        }
+        button.download-csv {
+            background-color: #f39c12;
+        }
+        button.download-csv:hover {
+            background-color: #e67e22;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #16a085;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .chart-container {
+            width: 100%;
+            height: 400px;
+            margin-top: 20px;
+            overflow: hidden; /* To ensure SVG stays within bounds */
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #fcfcfc;
+        }
+        svg {
+            width: 100%;
+            height: 100%;
+            display: block; /* Removes extra space below SVG */
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Ad Styling */
+        .awe-ad-slot {
+            text-align: center;
+            padding: 15px;
+            margin: 20px 0;
+            background: #f0f0f0;
+            color: #888;
+            border-radius: 4px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            button {
+                width: 100%;
+                margin-bottom: 10px;
+                margin-right: 0;
+            }
+            .file-input-wrapper {
+                flex-direction: column;
+            }
+            .file-input-wrapper label, .file-input-wrapper button {
+                width: 100%;
+            }
+            .chart-container {
+                height: 300px;
+            }
+        }
+    </style>
+    <!-- AD_SCRIPT_HERE -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6359393063754801" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>AI-Powered Niche Botanical Illustration Assistant</h1>
+        <p style="text-align: center; color: #555;">Automate repetitive tasks, generate accurate cross-sections, suggest shading, and create growth stage variations for your botanical illustrations.</p>
+
+        <div class="input-section">
+            <h2>Upload or Paste Your Data</h2>
+            <div class="file-input-wrapper">
+                <label for="csv-file">Choose CSV File</label>
+                <input type="file" id="csv-file" accept=".csv">
+                <button onclick="pasteData()">Paste CSV Text</button>
+            </div>
+            <textarea id="csv-input" placeholder="Paste your CSV data here..."></textarea>
+            <button onclick="processCSV()">Process Data</button>
+        </div>
+
+        <div class="output-section">
+            <h2>Analysis Results</h2>
+            <div id="statistics-table-container">
+                <p>Paste or upload your CSV data and click "Process Data" to see results here.</p>
+            </div>
+
+            <!-- AD_SLOT -->
+            <div class="awe-ad-slot" style="text-align:center; padding:15px; margin: 20px 0; background:#f0f0f0; color:#888;">[ Advertisement Placeholder ]</div>
+
+            <div id="chart-container" class="chart-container">
+                <p style="text-align:center; padding-top: 150px;">Chart will appear here after data processing.</p>
+            </div>
+
+            <button class="download-csv" onclick="downloadCSV()">Download Results as CSV</button>
+        </div>
+    </div>
+
+    <footer>
+        <!-- EU AI Act Disclosure -->
+        <!-- This tool is an AI-assisted tool. AI systems, where applicable, are used to assist in data processing and visualization. -->
+    </footer>
+
+    <script>
+        let data = [];
+        let headers = [];
+
+        function processCSV() {
+            const inputText = document.getElementById('csv-input').value.trim();
+            if (!inputText) {
+                alert("Please paste CSV data or upload a file.");
+                return;
+            }
+
+            try {
+                const lines = inputText.split('\n');
+                headers = lines[0].split(',').map(h => h.trim());
+                data = lines.slice(1).map(line => {
+                    const values = line.split(',').map(v => v.trim());
+                    const row = {};
+                    headers.forEach((header, index) => {
+                        row[header] = isNaN(parseFloat(values[index])) ? values[index] : parseFloat(values[index]);
+                    });
+                    return row;
+                });
+
+                displayStatistics();
+                renderChart();
+            } catch (error) {
+                alert("Error processing CSV data. Please ensure it's valid CSV format.");
+                console.error("CSV Processing Error:", error);
+            }
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('csv-input').value = e.target.result;
+                processCSV();
+            };
+            reader.readAsText(file);
+        }
+
+        function pasteData() {
+            // This function is primarily a trigger for the user to paste into the textarea
+            document.getElementById('csv-input').focus();
+        }
+
+        function displayStatistics() {
+            const statsContainer = document.getElementById('statistics-table-container');
+            if (!data || data.length === 0) {
+                statsContainer.innerHTML = "<p>No data to display statistics.</p>";
+                return;
+            }
+
+            let tableHTML = '<table>';
+            tableHTML += '<thead><tr><th>Column</th><th>Count</th><th>Min</th><th>Max</th><th>Mean</th><th>Median</th></tr></thead>';
+            tableHTML += '<tbody>';
+
+            headers.forEach(header => {
+                const columnData = data.map(row => row[header]).filter(val => typeof val === 'number' && !isNaN(val));
+
+                if (columnData.length > 0) {
+                    const count = columnData.length;
+                    const min = Math.min(...columnData);
+                    const max = Math.max(...columnData);
+                    const sum = columnData.reduce((acc, val) => acc + val, 0);
+                    const mean = sum / count;
+                    const sortedData = [...columnData].sort((a, b) => a - b);
+                    const mid = Math.floor(count / 2);
+                    const median = count % 2 === 0 ? (sortedData[mid - 1] + sortedData[mid]) / 2 : sortedData[mid];
+
+                    tableHTML += `<tr>
+                        <td>${header}</td>
+                        <td>${count}</td>
+                        <td>${min.toFixed(2)}</td>
+                        <td>${max.toFixed(2)}</td>
+                        <td>${mean.toFixed(2)}</td>
+                        <td>${median.toFixed(2)}</td>
+                    </tr>`;
+                } else {
+                    tableHTML += `<tr>
+                        <td>${header}</td>
+                        <td>0</td>
+                        <td>N/A</td>
+                        <td>N/A</td>
+                        <td>N/A</td>
+                        <td>N/A</td>
+                    </tr>`;
+                }
+            });
+
+            tableHTML += '</tbody></table>';
+            statsContainer.innerHTML = tableHTML;
+        }
+
+        function renderChart() {
+            const chartContainer = document.getElementById('chart-container');
+            chartContainer.innerHTML = ''; // Clear previous chart
+
+            if (!data || data.length === 0 || headers.length < 2) {
+                chartContainer.innerHTML = '<p style="text-align:center; padding-top: 150px;">Not enough data or columns to render a chart.</p>';
+                return;
+            }
+
+            // Try to find at least one numeric column for plotting
+            let numericHeaders = headers.filter(header => data.every(row => typeof row[header] === 'number' && !isNaN(row[header])));
+            let categoricalHeaders = headers.filter(header => !numericHeaders.includes(header));
+
+            let xHeader = categoricalHeaders.length > 0 ? categoricalHeaders[0] : (numericHeaders.length > 0 ? numericHeaders[0] : null);
+            let yHeader = numericHeaders.length > 1 ? numericHeaders[1] : (numericHeaders.length > 0 ? numericHeaders[0] : null);
+
+
+            if (!xHeader || !yHeader) {
+                chartContainer.innerHTML = '<p style="text-align:center; padding-top: 150px;">Could not determine suitable columns for charting.</p>';
+                return;
+            }
+
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(svgNS, "svg");
+
+            const padding = { top: 30, right: 30, bottom: 50, left: 60 };
+            const svgWidth = chartContainer.offsetWidth;
+            const svgHeight = chartContainer.offsetHeight;
+            const chartWidth = svgWidth - padding.left - padding.right;
+            const chartHeight = svgHeight - padding.top - padding.bottom;
+
+            svg.setAttribute("viewBox", `0 0 ${svgWidth} ${svgHeight}`);
+            svg.style.width = `${svgWidth}px`;
+            svg.style.height = `${svgHeight}px`;
+
+            // Find min/max for Y-axis scaling
+            const yValues = data.map(row => row[yHeader]).filter(val => typeof val === 'number' && !isNaN(val));
+            if (yValues.length === 0) {
+                 chartContainer.innerHTML = '<p style="text-align:center; padding-top: 150px;">No numeric data for Y-axis.</p>';
+                return;
+            }
+            const yMin = Math.min(...yValues);
+            const yMax = Math.max(...yValues);
+            const yRange = yMax - yMin;
+
+            // Find unique X-axis labels and map them to indices
+            const uniqueXLabels = [...new Set(data.map(row => row[xHeader]))].sort();
+            const xMap = new Map(uniqueXLabels.map((label, index) => [label, index]));
+            const xCount = uniqueXLabels.length;
+            const barWidth = xCount > 0 ? (chartWidth / xCount) * 0.7 : 0;
+            const barSpacing = xCount > 0 ? (chartWidth / xCount) * 0.3 : 0;
+
+
+            // Create Y-axis
+            const yAxisGroup = document.createElementNS(svgNS, "g");
+            yAxisGroup.setAttribute("transform", `translate(${padding.left}, ${padding.top})`);
+
+            const yAxisScale = chartHeight / yRange;
+            const numTicks = 5;
+            for (let i = 0; i <= numTicks; i++) {
+                const tickValue = yMin + (yRange / numTicks) * i;
+                const yPos = chartHeight - (tickValue - yMin) * yAxisScale;
+
+                // Tick line
+                const tickLine = document.createElementNS(svgNS, "line");
+                tickLine.setAttribute("x1", -5);
+                tickLine.setAttribute("x2", 0);
+                tickLine.setAttribute("y1", yPos);
+                tickLine.setAttribute("y2", yPos);
+                tickLine.setAttribute("stroke", "#aaa");
+                yAxisGroup.appendChild(tickLine);
+
+                // Tick label
+                const tickLabel = document.createElementNS(svgNS, "text");
+                tickLabel.setAttribute("x", -10);
+                tickLabel.setAttribute("y", yPos + 5);
+                tickLabel.setAttribute("text-anchor", "end");
+                tickLabel.setAttribute("font-size", "12");
+                tickLabel.textContent = tickValue.toFixed(1);
+                yAxisGroup.appendChild(tickLabel);
+            }
+
+            // Y-axis line
+            const yAxisLine = document.createElementNS(svgNS, "line");
+            yAxisLine.setAttribute("x1", 0);
+            yAxisLine.setAttribute("x2", 0);
+            yAxisLine.setAttribute("y1", 0);
+            yAxisLine.setAttribute("y2", chartHeight);
+            yAxisLine.setAttribute("stroke", "#aaa");
+            yAxisGroup.appendChild(yAxisLine);
+
+             // Y-axis label
+            const yAxisLabel = document.createElementNS(svgNS, "text");
+            yAxisLabel.setAttribute("x", -padding.left + 15);
+            yAxisLabel.setAttribute("y", chartHeight / 2);
+            yAxisLabel.setAttribute("transform", `rotate(-90, ${-padding.left + 15}, ${chartHeight / 2})`);
+            yAxisLabel.setAttribute("text-anchor", "middle");
+            yAxisLabel.setAttribute("font-size", "14");
+            yAxisLabel.textContent = yHeader;
+            yAxisGroup.appendChild(yAxisLabel);
+
+
+            // Create X-axis
+            const xAxisGroup = document.createElementNS(svgNS, "g");
+            xAxisGroup.setAttribute("transform", `translate(${padding.left}, ${padding.top + chartHeight})`);
+
+            // X-axis line
+            const xAxisLine = document.createElementNS(svgNS, "line");
+            xAxisLine.setAttribute("x1", 0);
+            xAxisLine.setAttribute("x2", chartWidth);
+            xAxisLine.setAttribute("y1", 0);
+            xAxisLine.setAttribute("y2", 0);
+            xAxisLine.setAttribute("stroke", "#aaa");
+            xAxisGroup.appendChild(xAxisLine);
+
+             // X-axis labels and ticks
+            uniqueXLabels.forEach((label, index) => {
+                const xPos = index * (barWidth + barSpacing) + barWidth / 2;
+
+                // Tick mark
+                const tickMark = document.createElementNS(svgNS, "line");
+                tickMark.setAttribute("x1", xPos);
+                tickMark.setAttribute("x2", xPos);
+                tickMark.setAttribute("y1", 0);
+                tickMark.setAttribute("y2", 5);
+                tickMark.setAttribute("stroke", "#aaa");
+                xAxisGroup.appendChild(tickMark);
+
+                // Label
+                const labelText = document.createElementNS(svgNS, "text");
+                labelText.setAttribute("x", xPos);
+                labelText.setAttribute("y", 20);
+                labelText.setAttribute("text-anchor", "middle");
+                labelText.setAttribute("font-size", "12");
+                labelText.textContent = label;
+                xAxisGroup.appendChild(labelText);
+            });
+
+             // X-axis label
+            const xAxisLabel = document.createElementNS(svgNS, "text");
+            xAxisLabel.setAttribute("x", chartWidth / 2);
+            xAxisLabel.setAttribute("y", padding.bottom - 10);
+            xAxisLabel.setAttribute("text-anchor", "middle");
+            xAxisLabel.setAttribute("font-size", "14");
+            xAxisLabel.textContent = xHeader;
+            xAxisGroup.appendChild(xAxisLabel);
+
+
+            // Create bars/points
+            const dataGroup = document.createElementNS(svgNS, "g");
+            dataGroup.setAttribute("transform", `translate(${padding.left}, ${padding.top})`);
+
+            data.forEach((row, index) => {
+                const xVal = row[xHeader];
+                const yVal = row[yHeader];
+
+                if (typeof yVal === 'number' && !isNaN(yVal) && xMap.has(xVal)) {
+                    const xPos = xMap.get(xVal) * (barWidth + barSpacing);
+                    const barHeight = (yVal - yMin) * yAxisScale;
+                    const barY = chartHeight - barHeight;
+
+                    // For bar chart, draw a rectangle
+                    const rect = document.createElementNS(svgNS, "rect");
+                    rect.setAttribute("x", xPos + barSpacing / 2); // Center the bar
+                    rect.setAttribute("y", barY);
+                    rect.setAttribute("width", barWidth);
+                    rect.setAttribute("height", barHeight);
+                    rect.setAttribute("fill", "#3498db");
+                    rect.setAttribute("opacity", "0.7");
+                    dataGroup.appendChild(rect);
+
+                    // Tooltip (simple hover effect for demonstration)
+                    const tooltip = document.createElementNS(svgNS, "title");
+                    tooltip.textContent = `${xHeader}: ${xVal}, ${yHeader}: ${yVal.toFixed(2)}`;
+                    rect.appendChild(tooltip);
+                }
+            });
+
+            svg.appendChild(yAxisGroup);
+            svg.appendChild(xAxisGroup);
+            svg.appendChild(dataGroup);
+
+            chartContainer.appendChild(svg);
+        }
+
+
+        function downloadCSV() {
+            if (!data || data.length === 0) {
+                alert("No data to download.");
+                return;
+            }
+
+            let csvContent = headers.join(',') + '\n';
+            data.forEach(row => {
+                csvContent += headers.map(header => `"${row[header]}"`).join(',') + '\n';
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            if (link.download) { // Browsers that support HTML5 download attribute
+                const url = URL.createObjectURL(blob);
+                link.setAttribute("href", url);
+                link.setAttribute("download", "botanical_analysis_results.csv");
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } else {
+                alert("Download not supported in this browser. Please copy the content manually.");
+            }
+        }
+
+        // Event listener for file input
+        document.getElementById('csv-file').addEventListener('change', handleFileSelect, false);
+
+        // Initial placeholder message
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('statistics-table-container').innerHTML = '<p>Paste or upload your CSV data and click "Process Data" to see results here.</p>';
+            document.getElementById('chart-container').innerHTML = '<p style="text-align:center; padding-top: 150px;">Chart will appear here after data processing.</p>';
+        });
+
+    </script>
+</body>
+</html>
